@@ -1,7 +1,8 @@
 # Video & Slideshow Breakdown AI — Remote MCP Server & Apify API
 
 [![Apify Store](https://img.shields.io/badge/Apify_Store-Try_Now-00A859?logo=apify)](https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai)
-[![MCP Remote](https://img.shields.io/badge/MCP-Remote_HTTP-4F46E5)](https://mcp.apify.com?tools=engraved_moonstone7/video-slideshow-breakdown-ai)
+[![MCP Remote](https://img.shields.io/badge/MCP-Remote_HTTP-4F46E5)](https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai)
+[![Video & Slideshow Breakdown AI MCP connector](https://glama.ai/mcp/connectors/com.apify.mcp/video-and-slideshow-breakdown-ai/badges/score.svg)](https://glama.ai/mcp/connectors/com.apify.mcp/video-and-slideshow-breakdown-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Remote Model Context Protocol (MCP) server & pay-per-event API for breaking down **TikTok videos, TikTok Photo Slideshows (`/photo/`), YouTube Shorts, Instagram Reels, and direct MP4/image carousels** into structured creative briefs, measured FFmpeg cut pacing, chronological shot lists, and optional custom product rewrite scripts.
