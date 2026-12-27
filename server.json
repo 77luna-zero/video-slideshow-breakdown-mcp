@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.77luna-zero/ai-media-doc-suite",
+  "title": "AI Media & Document Suite (Video Breakdown, Podcast Transcriber & PDF OCR)",
+  "description": "Remote MCP suite for TikTok/Shorts/Reels video & slideshow breakdown, long audio/podcast transcription with diarization & SRT, and scanned PDF/invoice AI OCR to Markdown & JSON.",
+  "repository": {
+    "url": "https://github.com/77luna-zero/video-slideshow-breakdown-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai,engraved_moonstone7/audio-podcast-transcriber-ai,engraved_moonstone7/pdf-invoice-ocr-ai"
+    }
+  ]
+}
