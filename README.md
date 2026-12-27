@@ -1,87 +1,109 @@
-# Video & Slideshow Breakdown AI — Remote MCP Server & Apify API
+# AI Media & Document Suite — Remote MCP Server, Apify API & Agent Skill
 
-[![Apify Store](https://img.shields.io/badge/Apify_Store-Try_Now-00A859?logo=apify)](https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai)
-[![MCP Remote](https://img.shields.io/badge/MCP-Remote_HTTP-4F46E5)](https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai)
+[![Apify Store](https://img.shields.io/badge/Apify_Store-3_Live_Tools-00A859?logo=apify)](https://apify.com/engraved_moonstone7)
+[![MCP Remote](https://img.shields.io/badge/MCP-Remote_HTTP_Suite-4F46E5)](https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai,engraved_moonstone7/audio-podcast-transcriber-ai,engraved_moonstone7/pdf-invoice-ocr-ai)
 [![Video & Slideshow Breakdown AI MCP connector](https://glama.ai/mcp/connectors/com.apify.mcp/video-and-slideshow-breakdown-ai/badges/score.svg)](https://glama.ai/mcp/connectors/com.apify.mcp/video-and-slideshow-breakdown-ai)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Claude_%7C_Codex_%7C_Cursor-111827)](./skills/ai-media-doc-suite/SKILL.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Remote Model Context Protocol (MCP) server & pay-per-event API for breaking down **TikTok videos, TikTok Photo Slideshows (`/photo/`), YouTube Shorts, Instagram Reels, and direct MP4/image carousels** into structured creative briefs, measured FFmpeg cut pacing, chronological shot lists, and optional custom product rewrite scripts.
+One **Remote Model Context Protocol (MCP)** endpoint, **Pay-Per-Event Apify API**, and cross-agent **Agent Skill (`SKILL.md`)** giving **Claude Code, OpenAI Codex, Cursor, Windsurf, Antigravity, and n8n** three production-grade multimodal tools—zero local FFmpeg, GPU, or third-party AI API keys required.
 
-> **Hosted on Apify Store:** [https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai](https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai)  
-> **Remote MCP Endpoint:** `https://mcp.apify.com?tools=engraved_moonstone7/video-slideshow-breakdown-ai`
-
----
-
-## Why Use This MCP Server?
-
-- **TikTok Photo Slideshows (`/photo/`) Supported:** Unlike video-only analyzers that fail on photo posts, automatically extracts every carousel slide in order, performs multilingual on-screen text OCR (including English, Chinese, Japanese, Spanish), and analyzes the slide-by-slide swipe hook & payoff.
-- **Zero YouTube Proxy Fees:** Public YouTube & Shorts URLs are processed natively with `$0` residential proxy surcharge and ~10–15 second turnaround.
-- **Measured FFmpeg Cut Pacing:** Real cut counts, `cutsPerMinute`, pacing labels (`fast` / `medium` / `slow`), and exact cut timestamps on downloaded videos.
-- **Custom Product Rewrite Script (`targetProduct`):** Pass your own offer/product to clone the winning hook psychology and beat structure into a ready-to-shoot script.
-- **Strict `$0` Charge on Errors:** Invalid, private, deleted, live, or over-limit URLs return clean error rows at `$0` analysis cost.
+> **All-in-One Remote MCP Endpoint (all 3 tools in one connection):**  
+> `https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai,engraved_moonstone7/audio-podcast-transcriber-ai,engraved_moonstone7/pdf-invoice-ocr-ai`
 
 ---
 
-## Quick MCP Setup (Zero Local Install)
+## Included Tools (3 Production Actors)
+
+| Tool | Apify Store | Best For | Transparent PPE Pricing |
+|---|---|---|---|
+| **1. Video & Slideshow Breakdown AI** | [`engraved_moonstone7/video-slideshow-breakdown-ai`](https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai) | TikTok videos & **TikTok `/photo/` slideshows**, YouTube Shorts, Instagram Reels → viral hook score, measured FFmpeg cut pacing, shot list, multilingual OCR & product rewrite script | `$0.025`/item (up to 90s or full slideshow), `+$0.010` rewrite |
+| **2. Audio & Podcast Transcriber AI** | [`engraved_moonstone7/audio-podcast-transcriber-ai`](https://apify.com/engraved_moonstone7/audio-podcast-transcriber-ai) | YouTube/Shorts (`$0` proxy), TikTok, Reels, Podcast RSS & MP3/MP4/WAV (up to 2h via 10-min parallel chunking) → timestamped JSON, SRT/VTT, speaker diarization, translation & AI chapters | `$0.009`/min, `+$0.003`/min diarization, `+$0.010` summary |
+| **3. PDF, Invoice & Document AI OCR** | [`engraved_moonstone7/pdf-invoice-ocr-ai`](https://apify.com/engraved_moonstone7/pdf-invoice-ocr-ai) | Scanned PDFs (up to 50 pages), invoices, receipts, contracts & PNG/JPG/WEBP → clean GitHub-Flavored Markdown tables, RAG chunks & structured `invoice_receipt` / `custom_fields` JSON | `$0.008`/page, `+$0.010`/doc structured JSON |
+
+**Strict `$0` Charge on Errors:** Invalid, private, deleted, password-protected, or over-limit inputs return clean structured error rows at `$0` processing cost across all 3 tools.
+
+---
+
+## Option 1: Connect via Remote MCP (Zero Local Install)
 
 ### Claude Code
 ```bash
-claude mcp add --transport http video-breakdown "https://mcp.apify.com?tools=engraved_moonstone7/video-slideshow-breakdown-ai"
+claude mcp add --transport http ai-media-doc-suite "https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai,engraved_moonstone7/audio-podcast-transcriber-ai,engraved_moonstone7/pdf-invoice-ocr-ai"
 ```
 
-### Cursor / Claude Desktop / Windsurf (`mcp.json`)
+### OpenAI Codex (`~/.codex/config.toml`)
+```toml
+[mcp_servers.ai_media_doc_suite]
+url = "https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai,engraved_moonstone7/audio-podcast-transcriber-ai,engraved_moonstone7/pdf-invoice-ocr-ai"
+```
+
+### Cursor / Claude Desktop / Windsurf / Antigravity (`mcp.json`)
 ```json
 {
   "mcpServers": {
-    "video-slideshow-breakdown-ai": {
-      "url": "https://mcp.apify.com?tools=engraved_moonstone7/video-slideshow-breakdown-ai"
+    "ai-media-doc-suite": {
+      "url": "https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai,engraved_moonstone7/audio-podcast-transcriber-ai,engraved_moonstone7/pdf-invoice-ocr-ai"
     }
   }
 }
 ```
 
-> Authentication is handled directly through Apify's hosted MCP gateway (`mcp.apify.com`) using your own Apify account—no local server, Docker container, or third-party AI API keys needed.
+> Authentication is handled through Apify's hosted MCP gateway (`mcp.apify.com`) using your own Apify account—no local Docker container, FFmpeg install, or extra AI keys needed.
 
 ---
 
-## Direct HTTP API / n8n / Make Integration
+## Option 2: Install as a Cross-Agent Skill (`SKILL.md`)
 
+Works with **OpenAI Codex, Claude Code, Cursor, Antigravity**, and any `SKILL.md`-compatible agent:
+
+```bash
+npx skills add 77luna-zero/video-slideshow-breakdown-mcp
+```
+
+Or read the skill definition directly: [`skills/ai-media-doc-suite/SKILL.md`](./skills/ai-media-doc-suite/SKILL.md).
+
+---
+
+## Option 3: Direct HTTP API / n8n / Make Integration
+
+### 1. Breakdown a TikTok Photo Slideshow or YouTube Short
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/engraved_moonstone7~video-slideshow-breakdown-ai/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "urls": [
-      "https://www.youtube.com/shorts/dQw4w9WgXcQ",
-      "https://www.tiktok.com/@creator/photo/7682492258666515726"
-    ],
+    "urls": ["https://www.youtube.com/shorts/dQw4w9WgXcQ"],
     "targetProduct": "Zero-sugar electrolyte packets for remote workers",
     "outputLanguage": "English",
     "modelTier": "fast"
   }'
 ```
 
+### 2. Transcribe Audio / Video / Podcast RSS
+```bash
+curl -X POST "https://api.apify.com/v2/acts/engraved_moonstone7~audio-podcast-transcriber-ai/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": ["https://www.youtube.com/shorts/dQw4w9WgXcQ"],
+    "enableDiarization": true,
+    "enableSummary": true
+  }'
+```
+
+### 3. Extract Invoice PDF to Structured JSON & Clean Markdown Tables
+```bash
+curl -X POST "https://api.apify.com/v2/acts/engraved_moonstone7~pdf-invoice-ocr-ai/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": ["https://raw.githubusercontent.com/77luna-zero/video-slideshow-breakdown-mcp/main/samples/sample_invoice.pdf"],
+    "extractionMode": "invoice_receipt"
+  }'
+```
+
 ---
 
-## Key Output Fields
+## Individual Remote MCP Endpoints
 
-- `hookScore` (1–10), `hookType`, `openingHook`
-- `measuredPacing` (FFmpeg duration, FPS, `totalCuts`, `cutsPerMinute`, `cutTimestampsSec`)
-- `breakdown.shot_list` (timestamps or slide index, visuals, on-screen text, spoken line, beat role)
-- `breakdown.products_and_ad_intent` (`direct_ad`, `ugc_sponsored`, `affiliate_soft_sell`, `organic_content`)
-- `breakdown.reusable_script_template` & `breakdown.custom_rewrite_script`
-- `llmBrief` (ready-to-paste Markdown creative brief for Notion / Slack / agents)
-
----
-
-## Transparent Pay-Per-Event Pricing
-
-| Event | Price | Description |
-|---|---:|---|
-| `video-breakdown` | `$0.025` | Per video (up to 90s) or complete photo slideshow (`fast` tier) |
-| `extra-video-minute` | `$0.012` | Per started minute beyond 90s |
-| `rewrite-script` | `$0.010` | Optional add-on when `targetProduct` rewrite is generated |
-| `pro-model-upgrade` | `$0.035` | Optional per 90s block when choosing `modelTier = "pro"` |
-| `residential-mb` | `$0.015` | Only if you explicitly enable Apify Residential Proxy |
-| `apify-actor-start` | `$0.0005` | Once per run start |
-
-Try it live on Apify Store: **[https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai](https://apify.com/engraved_moonstone7/video-slideshow-breakdown-ai)**
+- **Video & Slideshow Breakdown AI:** `https://mcp.apify.com/?tools=engraved_moonstone7/video-slideshow-breakdown-ai`
+- **Audio & Podcast Transcriber AI:** `https://mcp.apify.com/?tools=engraved_moonstone7/audio-podcast-transcriber-ai`
+- **PDF, Invoice & Document AI OCR:** `https://mcp.apify.com/?tools=engraved_moonstone7/pdf-invoice-ocr-ai`
